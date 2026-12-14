@@ -76,10 +76,13 @@ def project_version(project: dict[str, object]) -> str:
 
     module, name = attribute.rsplit(".", 1)
     module_path = ROOT / "src" / Path(*module.split(".")) / "__init__.py"
-    syntax = ast.parse(module_path.read_text(encoding="utf-8"), filename=str(module_path))
+    syntax = ast.parse(
+        module_path.read_text(encoding="utf-8"), filename=str(module_path)
+    )
     for node in syntax.body:
         if isinstance(node, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id == name for target in node.targets
+            isinstance(target, ast.Name) and target.id == name
+            for target in node.targets
         ):
             value = ast.literal_eval(node.value)
             if isinstance(value, str):
@@ -105,7 +108,9 @@ def check_wheel(wheel_path: Path, allowed: set[str]) -> bool:
             return False
     actual_files = set(names)
     actual_directories = expected_directories(actual_files)
-    return report_difference("Wheel files", allowed, actual_files) and report_difference(
+    return report_difference(
+        "Wheel files", allowed, actual_files
+    ) and report_difference(
         "Wheel directories", expected_directories(allowed), actual_directories
     )
 
@@ -124,7 +129,12 @@ def check_sdist(sdist_path: Path, allowed: set[str], root_name: str) -> bool:
     for member in members:
         member_names.append(member.name)
         path = PurePosixPath(member.name)
-        if not path.parts or path.parts[0] != root_name or path.is_absolute() or ".." in path.parts:
+        if (
+            not path.parts
+            or path.parts[0] != root_name
+            or path.is_absolute()
+            or ".." in path.parts
+        ):
             print(f"Invalid source distribution path: {member.name}", file=sys.stderr)
             return False
         if member.isfile():
@@ -132,7 +142,10 @@ def check_sdist(sdist_path: Path, allowed: set[str], root_name: str) -> bool:
         elif member.isdir():
             directories.add(path.as_posix())
         else:
-            print(f"Unsupported source distribution member: {member.name}", file=sys.stderr)
+            print(
+                f"Unsupported source distribution member: {member.name}",
+                file=sys.stderr,
+            )
             return False
     if len(member_names) != len(set(member_names)):
         print("Source distribution contains duplicate paths", file=sys.stderr)
@@ -141,7 +154,9 @@ def check_sdist(sdist_path: Path, allowed: set[str], root_name: str) -> bool:
     allowed_directories = {root_name} | expected_directories(
         allowed, prefix=f"{root_name}/"
     )
-    return report_difference("Source distribution files", allowed, files) and report_difference(
+    return report_difference(
+        "Source distribution files", allowed, files
+    ) and report_difference(
         "Source distribution directories", allowed_directories, directories
     )
 
@@ -151,14 +166,17 @@ def main() -> int:
     parser.add_argument("--dist-dir", type=Path, default=Path("dist"))
     args = parser.parse_args()
 
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
     version = project_version(project)
     normalized_name = re.sub(r"[-_.]+", "_", project["name"]).lower()
     expected_tag = f"v{version}"
     release_tag = os.environ.get("RELEASE_TAG")
     if release_tag and release_tag != expected_tag:
         print(
-            f"Release tag {release_tag!r} does not match package version tag {expected_tag!r}",
+            f"Release tag {release_tag!r} does not match"
+            "package version tag {expected_tag!r}",
             file=sys.stderr,
         )
         return report_result(False)
@@ -168,7 +186,10 @@ def main() -> int:
     try:
         entries = list(args.dist_dir.iterdir())
     except OSError as exc:
-        print(f"Cannot read distribution directory {args.dist_dir}: {exc}", file=sys.stderr)
+        print(
+            f"Cannot read distribution directory {args.dist_dir}: {exc}",
+            file=sys.stderr,
+        )
         return report_result(False)
     expected_artifacts = {wheel_name, sdist_name}
     dist_files = {path.name for path in entries}
@@ -176,14 +197,18 @@ def main() -> int:
     if dist_files != expected_artifacts or not regular_files:
         report_difference("distribution artifacts", expected_artifacts, dist_files)
         if not regular_files:
-            print("Distribution directory may contain only regular files", file=sys.stderr)
+            print(
+                "Distribution directory may contain only regular files", file=sys.stderr
+            )
         return report_result(False)
 
     allowlist = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
     dist_info = f"{normalized_name}-{version}.dist-info"
     egg_info = f"{project['name']}.egg-info"
     wheel_allowed = {item.format(dist_info=dist_info) for item in allowlist["wheel"]}
-    sdist_allowed = {item.format(version=version, egg_info=egg_info) for item in allowlist["sdist"]}
+    sdist_allowed = {
+        item.format(version=version, egg_info=egg_info) for item in allowlist["sdist"]
+    }
     wheel_ok = check_wheel(args.dist_dir / wheel_name, wheel_allowed)
     sdist_ok = check_sdist(
         args.dist_dir / sdist_name, sdist_allowed, f"{normalized_name}-{version}"

@@ -62,7 +62,7 @@ jobs:
         run: |
           python -m pip install -U pip setuptools wheel
           pip install dist/*.whl -r requirements/test.txt
-          coverage run -m xmlrunner discover -v -o test-reports --output-file test-results.junit.xml
+          coverage run -m xmlrunner discover -v --output-file test-results.junit.xml
           coverage xml
         shell: bash
       - name: Upload test analytics
@@ -70,7 +70,7 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           report_type: test_results
-          files: test-reports/test-results.junit.xml
+          files: test-results.junit.xml
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload coverage report
         uses: codecov/codecov-action@v7
