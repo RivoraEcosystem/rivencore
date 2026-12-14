@@ -43,9 +43,9 @@ useful.
 
 ## Tests and checks
 
-Add or update tests for behavior changes. For changes involving timers, loss,
-PTO, or retransmission, follow the conventions in
-`QuicConnectionTimelineTest` in `tests/test_connection.py`.
+Add or update tests for behavior changes in `tests/test_h3.py` or
+`tests/test_webtransport.py`, following the conventions of the surrounding
+tests.
 
 Before submitting, run the repository checks from the root:
 
