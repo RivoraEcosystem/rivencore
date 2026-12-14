@@ -1,26 +1,31 @@
 [build-system]
-requires = ["setuptools>=70.1"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aioquic"
-description = "An implementation of QUIC and HTTP/3"
+name = "RivenCore"
+description = "An extended HTTP/3 transport component for Riven Server, providing WebTransport capabilities through aioquic's H3 implementation."
 readme = "README.rst"
-requires-python = ">=3.10"
-license = "BSD-3-Clause"
+requires-python = ">=3.13"
+license = "LicenseRef-RivenCore-BSD-3-Clause"
+license-files = [
+    "LICENSE",
+    "LICENSE-THIRD-PARTY",
+    "Notice.md",
+]
 authors = [
-    { name = "Jeremy Lainé", email = "jeremy.laine@m4x.org" },
+    { name = "Bhavya Malhotra" },
+]
+maintainers = [
+    { name = "Bhavya Malhotra" },
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
@@ -36,9 +41,11 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage = "https://github.com/aiortc/aioquic"
-Changelog = "https://aioquic.readthedocs.io/en/stable/changelog.html"
-Documentation = "https://aioquic.readthedocs.io/"
+Homepage = "https://github.com/RivoraEcosystem/rivencore"
+Source = "https://github.com/RivoraEcosystem/rivencore"
+Issues = "https://github.com/RivoraEcosystem/rivencore/issues"
+Changelog = "https://github.com/RivoraEcosystem/rivencore/releases"
+Documentation = "https://github.com/RivoraEcosystem/rivencore#readme"
 
 [tool.coverage.run]
 source = ["aioquic"]
