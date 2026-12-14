@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.13"
       - name: Build documentation
         env:
           READTHEDOCS: "True"
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.10"
+          python-version: "3.13"
       - name: Install packages
         run: pip install . -r requirements/examples.txt -r requirements/lint.txt
       - name: Run linters
@@ -35,6 +35,7 @@ jobs:
           codespell
 
   test:
+    needs: [package]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -44,14 +45,15 @@ jobs:
           - "3.15"
           - "3.14"
           - "3.13"
-          - "3.12"
-          - "3.11"
-          - "3.10"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
       - name: Disable firewall
         if: matrix.os == 'macos-latest'
         run: |
@@ -59,7 +61,7 @@ jobs:
       - name: Run tests
         run: |
           python -m pip install -U pip setuptools wheel
-          pip install . -r requirements/test.txt
+          pip install dist/*.whl -r requirements/test.txt
           coverage run -m unittest discover -v
           coverage xml
         shell: bash
