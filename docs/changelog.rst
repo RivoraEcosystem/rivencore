@@ -1,8 +1,8 @@
 Changelog
 =========
 
-Unreleased
-----------
+0.1.0
+-----
 
 * Establish RivenCore as an independently maintained fork of aioquic 1.9.3,
   focused on HTTP/3 and WebTransport for the RivoraEcosystem.
