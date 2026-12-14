@@ -46,16 +46,16 @@ from rivencore.h3.exceptions import (
 )
 
 from .rivencore_test_utils import (
+    SERVER_ADDR,
+    UINT_VAR_MAX,
     Buffer,
     DatagramFrameReceived,
     QuicConnection,
     QuicEvent,
-    SERVER_ADDR,
     StopSendingReceived,
     StreamDataReceived,
     StreamReset,
     TestCase,
-    UINT_VAR_MAX,
     client_and_server,
     encode_uint_var,
     transfer,

@@ -8,13 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from aioquic import tls
-from aioquic.buffer import UINT_VAR_MAX, Buffer, encode_uint_var
+from aioquic.buffer import UINT_VAR_MAX, Buffer, encode_uint_var  # noqa: F401
 from aioquic.quic.configuration import (
     SMALLEST_MAX_DATAGRAM_SIZE,
     QuicConfiguration,
 )
 from aioquic.quic.connection import QuicConnection
-from aioquic.quic.events import (
+from aioquic.quic.events import (  # noqa: F401
     DatagramFrameReceived,
     QuicEvent,
     StopSendingReceived,
@@ -49,7 +49,7 @@ def _make_server_certificate() -> tuple[str, str]:
 
     key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "localhost")])
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     certificate = (
         x509.CertificateBuilder()
         .subject_name(name)
