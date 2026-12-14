@@ -5,7 +5,6 @@ from enum import Enum, IntEnum
 from typing import Any
 
 import pylsqpack
-from aioquic._deprecations import deprecate_positional_argument
 from aioquic.buffer import (
     UINT_VAR_MAX,
     UINT_VAR_MAX_SIZE,
@@ -13,26 +12,6 @@ from aioquic.buffer import (
     BufferReadError,
     encode_uint_var,
     size_uint_var,
-)
-from aioquic.h3.events import (
-    DatagramReceived,
-    DataReceived,
-    GoAwayReceived,
-    H3Event,
-    Headers,
-    HeadersReceived,
-    ResetReceived,
-    StopReceived,
-    WebTransportStreamDataReceived,
-)
-from aioquic.h3.exceptions import (
-    DatagramCapacityError,
-    InvalidConnectionStateError,
-    InvalidErrorCodeError,
-    InvalidStreamIdError,
-    InvalidStreamStateError,
-    InvalidStreamTypeError,
-    NoAvailablePushIDError,
 )
 from aioquic.quic.connection import (
     QuicConnection,
@@ -48,6 +27,28 @@ from aioquic.quic.events import (
 )
 from aioquic.quic.exceptions import StreamStateError
 from aioquic.quic.logger import QuicLoggerTrace
+
+from .._deprecations import deprecate_positional_argument
+from .events import (
+    DatagramReceived,
+    DataReceived,
+    GoAwayReceived,
+    H3Event,
+    Headers,
+    HeadersReceived,
+    ResetReceived,
+    StopReceived,
+    WebTransportStreamDataReceived,
+)
+from .exceptions import (
+    DatagramCapacityError,
+    InvalidConnectionStateError,
+    InvalidErrorCodeError,
+    InvalidStreamIdError,
+    InvalidStreamStateError,
+    InvalidStreamTypeError,
+    NoAvailablePushIDError,
+)
 
 logger = logging.getLogger("http3")
 
@@ -553,15 +554,15 @@ class H3Connection:
             Internet-Draft (draft-ietf-webtrans-http3). It could change or be
             removed in a future release.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
         :param session_id: The WebTransport session identifier.
         :param is_unidirectional: Whether to create a unidirectional stream.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the session ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the session ID is not a client-initiated bidirectional stream.
-        :raises ~aioquic.h3.exceptions.InvalidConnectionStateError:
+        :raises ~rivencore.h3.exceptions.InvalidConnectionStateError:
             If WebTransport is not enabled, or the connection is closing or
             closed.
         """
@@ -613,9 +614,9 @@ class H3Connection:
         The value can change during the connection.
 
         :param stream_id: The stream ID.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the stream ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the stream is not a client-initiated bidirectional stream.
         """
         try:
@@ -652,22 +653,22 @@ class H3Connection:
         """
         Send a datagram for the specified stream.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
         :param stream_id: The stream ID.
         :param data: The HTTP/3 datagram payload.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the stream ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the stream is not a client-initiated bidirectional stream.
-        :raises ~aioquic.h3.exceptions.InvalidConnectionStateError:
+        :raises ~rivencore.h3.exceptions.InvalidConnectionStateError:
             If the connection is closing or closed, both endpoints have not yet
             enabled HTTP/3 datagrams, or the peer does not accept QUIC datagrams or
             its limit is too small.
-        :raises ~aioquic.h3.exceptions.InvalidStreamStateError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamStateError:
             If the datagram is sent before the headers, or on a stream which is not
             open.
-        :raises ~aioquic.h3.exceptions.DatagramCapacityError:
+        :raises ~rivencore.h3.exceptions.DatagramCapacityError:
             If the payload exceeds the capacity.
         """
         capacity = self._get_datagram_capacity(stream_id)
@@ -693,18 +694,18 @@ class H3Connection:
         """
         Send data on the given stream.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
         :param stream_id: The stream ID on which to send the data.
         :param data: The data to send.
         :param end_stream: Whether to end the stream.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the stream ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the stream is not a request stream.
-        :raises ~aioquic.h3.exceptions.InvalidConnectionStateError:
+        :raises ~rivencore.h3.exceptions.InvalidConnectionStateError:
             If the connection is closing or closed.
-        :raises ~aioquic.h3.exceptions.InvalidStreamStateError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamStateError:
             If data is sent before the headers, after the trailers, or on a stream
             which is not open.
         """
@@ -741,9 +742,9 @@ class H3Connection:
         that the client can retry them on another connection. The connection
         stays open.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
-        :raises ~aioquic.h3.exceptions.InvalidConnectionStateError:
+        :raises ~rivencore.h3.exceptions.InvalidConnectionStateError:
             If called on a client, or once the connection is closing or closed.
         """
         # A client's GOAWAY carries a push ID (RFC 9114 section 5.2).
@@ -790,19 +791,19 @@ class H3Connection:
         """
         Send headers on the given stream.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
         :param stream_id: The stream ID on which to send the headers.
         :param headers: The HTTP headers to send.
         :param end_stream: Whether to end the stream.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the stream ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the stream is not a request stream.
-        :raises ~aioquic.h3.exceptions.InvalidConnectionStateError:
+        :raises ~rivencore.h3.exceptions.InvalidConnectionStateError:
             If the connection is closing or closed, or a client starts a request
             after receiving GOAWAY.
-        :raises ~aioquic.h3.exceptions.InvalidStreamStateError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamStateError:
             If headers are sent after the trailers or on a stream which is not
             open, or an interim response would end the stream.
         """
@@ -894,18 +895,18 @@ class H3Connection:
         ended, on a request which was already terminated, or, on a server, on a
         stream the client has not opened.
 
-        .. aioquic_transmit::
+        .. rivencore_transmit::
 
         :param stream_id: The request's stream ID.
         :param error_code: The HTTP/3 error code, or ``None`` for the default
             described above.
-        :raises ~aioquic.h3.exceptions.InvalidStreamIdError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamIdError:
             If the stream ID is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidErrorCodeError:
+        :raises ~rivencore.h3.exceptions.InvalidErrorCodeError:
             If the error code is out of range.
-        :raises ~aioquic.h3.exceptions.InvalidStreamTypeError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamTypeError:
             If the stream is not a client-initiated bidirectional stream.
-        :raises ~aioquic.h3.exceptions.InvalidStreamStateError:
+        :raises ~rivencore.h3.exceptions.InvalidStreamStateError:
             If a client terminates a stream it has not opened.
         """
         self._check_stream_id(stream_id)

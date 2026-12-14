@@ -5,8 +5,7 @@ import time
 from typing import Any
 from unittest.mock import patch
 
-from aioquic.buffer import UINT_VAR_MAX, Buffer, encode_uint_var
-from aioquic.h3.connection import (
+from rivencore.h3.connection import (
     H3_ALPN,
     MAX_FIELD_SECTION_SIZE,
     MAX_SETTINGS_SIZE,
@@ -26,7 +25,7 @@ from aioquic.h3.connection import (
     validate_response_headers,
     validate_trailers,
 )
-from aioquic.h3.events import (
+from rivencore.h3.events import (
     DatagramReceived,
     DataReceived,
     GoAwayReceived,
@@ -36,7 +35,7 @@ from aioquic.h3.events import (
     ResetReceived,
     StopReceived,
 )
-from aioquic.h3.exceptions import (
+from rivencore.h3.exceptions import (
     DatagramCapacityError,
     InvalidConnectionStateError,
     InvalidErrorCodeError,
@@ -45,17 +44,22 @@ from aioquic.h3.exceptions import (
     InvalidStreamTypeError,
     NoAvailablePushIDError,
 )
-from aioquic.quic.connection import QuicConnection
-from aioquic.quic.events import (
+
+from .rivencore_test_utils import (
+    Buffer,
     DatagramFrameReceived,
+    QuicConnection,
     QuicEvent,
+    SERVER_ADDR,
     StopSendingReceived,
     StreamDataReceived,
     StreamReset,
+    TestCase,
+    UINT_VAR_MAX,
+    client_and_server,
+    encode_uint_var,
+    transfer,
 )
-
-from .test_connection import SERVER_ADDR, client_and_server, transfer
-from .utils import TestCase
 
 DUMMY_SETTINGS: dict[int, int] = {
     Setting.QPACK_MAX_TABLE_CAPACITY: 4096,

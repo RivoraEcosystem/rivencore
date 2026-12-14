@@ -7,7 +7,7 @@ class H3Error(Exception):
 class DatagramCapacityError(H3Error, ValueError):
     """
     A payload was passed which exceeds the capacity of a datagram, as returned by
-    :meth:`~aioquic.h3.connection.H3Connection.get_datagram_capacity`.
+    :meth:`~rivencore.h3.connection.H3Connection.get_datagram_capacity`.
     """
 
 

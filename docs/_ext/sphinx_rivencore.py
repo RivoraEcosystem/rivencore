@@ -8,17 +8,13 @@ from sphinx.pycode import ModuleAnalyzer
 from sphinx.util.inspect import stringify_signature
 
 
-class AioquicTransmit(Directive):
+class RivenCoreTransmit(Directive):
     def run(self):
         content = StringList(
             [
                 ".. note::",
-                "    After calling this method you need to call the QUIC connection "
-                ":meth:`~aioquic.quic.connection.QuicConnection.datagrams_to_send` "
-                "method to retrieve data which needs to be sent over the network. "
-                "If you are using the :doc:`asyncio API <asyncio>`, calling the "
-                ":meth:`~aioquic.asyncio.QuicConnectionProtocol.transmit` method "
-                "will do it for you.",
+                "    After calling this method, use the underlying aioquic QUIC "
+                "connection to retrieve and send the resulting datagrams.",
             ]
         )
         node = nodes.paragraph()
@@ -55,7 +51,7 @@ def hide_undocumented_fields(
 
 
 def setup(app):
-    app.add_directive("aioquic_transmit", AioquicTransmit)
+    app.add_directive("rivencore_transmit", RivenCoreTransmit)
     # Run before sphinx_autodoc_typehints, which would otherwise provide the
     # signature.
     app.connect("autodoc-process-signature", hide_undocumented_fields, priority=400)

@@ -32,11 +32,8 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = [
-    "certifi",
-    "cryptography>=48.0.0",
+    "aioquic>=1.9.3,<2.0.0",
     "pylsqpack>=1.1.1,<2.0.0",
-    "pyopenssl>=24",
-    "service-identity>=24.1.0",
 ]
 dynamic = ["version"]
 
@@ -48,7 +45,7 @@ Changelog = "https://github.com/RivoraEcosystem/rivencore/releases"
 Documentation = "https://github.com/RivoraEcosystem/rivencore#readme"
 
 [tool.coverage.run]
-source = ["aioquic"]
+source = ["rivencore"]
 
 [tool.mypy]
 disallow_untyped_calls = true
@@ -73,7 +70,7 @@ select = [
 ]
 
 [tool.ruff.lint.isort]
-known-third-party = ["aioquic"]
+known-third-party = ["rivencore"]
 
 [tool.setuptools.dynamic]
-version = {attr = "aioquic.__version__"}
+version = {attr = "rivencore.__version__"}

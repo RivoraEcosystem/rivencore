@@ -1,5 +1,4 @@
-from aioquic.buffer import UINT_VAR_MAX, encode_uint_var
-from aioquic.h3.connection import (
+from rivencore.h3.connection import (
     H3_ALPN,
     ErrorCode,
     FrameType,
@@ -7,7 +6,7 @@ from aioquic.h3.connection import (
     StreamType,
     encode_frame,
 )
-from aioquic.h3.events import (
+from rivencore.h3.events import (
     DatagramReceived,
     GoAwayReceived,
     HeadersReceived,
@@ -15,18 +14,18 @@ from aioquic.h3.events import (
     StopReceived,
     WebTransportStreamDataReceived,
 )
-from aioquic.h3.exceptions import (
+from rivencore.h3.exceptions import (
     InvalidConnectionStateError,
     InvalidStreamIdError,
     InvalidStreamTypeError,
 )
 
+from .rivencore_test_utils import UINT_VAR_MAX, TestCase, encode_uint_var
 from .test_h3 import (
     closed,
     h3_client_and_server,
     h3_transfer,
 )
-from .utils import TestCase
 
 QUIC_CONFIGURATION_OPTIONS = {
     "alpn_protocols": H3_ALPN,

@@ -12,9 +12,3 @@ Unreleased
   information.
 * Set Python 3.13 as the minimum supported version and mark the project as
   Alpha.
-
-Upstream aioquic changelog
---------------------------
-
-For the changelog of aioquic, refer to
-`aioquic's changelog <https://aioquic.readthedocs.io/en/latest/changelog.html>`_.

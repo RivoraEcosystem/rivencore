@@ -1,5 +1,5 @@
-HTTP/3 API
-==========
+RivenCore HTTP/3 API
+====================
 
 The HTTP/3 API performs no I/O on its own, leaving this to the API user.
 This allows you to integrate HTTP/3 in any Python application, regardless of
@@ -8,7 +8,7 @@ the concurrency model you are using.
 Connection
 ----------
 
-.. automodule:: aioquic.h3.connection
+.. automodule:: rivencore.h3.connection
 
     .. autoclass:: H3Connection
         :members:
@@ -17,7 +17,7 @@ Connection
 Events
 ------
 
-.. automodule:: aioquic.h3.events
+.. automodule:: rivencore.h3.events
 
     .. autoclass:: H3Event
         :members:
@@ -34,6 +34,9 @@ Events
     .. autoclass:: HeadersReceived
         :members:
 
+    .. autoclass:: PushPromiseReceived
+        :members:
+
     .. autoclass:: ResetReceived
         :members:
 
@@ -43,11 +46,10 @@ Events
     .. autoclass:: WebTransportStreamDataReceived
         :members:
 
-
 Exceptions
 ----------
 
-.. automodule:: aioquic.h3.exceptions
+.. automodule:: rivencore.h3.exceptions
 
     .. autoclass:: H3Error
         :members:
@@ -68,4 +70,7 @@ Exceptions
         :members:
 
     .. autoclass:: InvalidStreamTypeError
+        :members:
+
+    .. autoclass:: NoAvailablePushIDError
         :members:
