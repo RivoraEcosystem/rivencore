@@ -52,4 +52,4 @@ emails or messages.
 .. _LICENSE-THIRD-PARTY: https://github.com/RivoraEcosystem/rivencore/blob/main/LICENSE-THIRD-PARTY
 .. _CONTRIBUTING.md: https://github.com/RivoraEcosystem/rivencore/blob/main/CONTRIBUTING.md
 .. _SECURITY.md: https://github.com/RivoraEcosystem/rivencore/blob/main/SECURITY.md
-.. _LinkedIn: https://www.linkedin.com/in/bhavya-malhotra-7265513b1/
+.. _LinkedIn: https://www.linkedin.com/in/hey-bhavya/
