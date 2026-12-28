@@ -1,6 +1,7 @@
 {
   "wheel": [
     "rivencore/__init__.py",
+    "rivencore/buffer.py",
     "rivencore/_deprecations.py",
     "rivencore/py.typed",
     "rivencore/h3/__init__.py",
@@ -44,6 +45,7 @@
     "src/{egg_info}/requires.txt",
     "src/{egg_info}/top_level.txt",
     "src/rivencore/__init__.py",
+    "src/rivencore/buffer.py",
     "src/rivencore/_deprecations.py",
     "src/rivencore/py.typed",
     "src/rivencore/h3/__init__.py",
@@ -53,6 +55,7 @@
     "tests/__init__.py",
     "tests/rivencore_test_utils.py",
     "tests/test_h3.py",
+    "tests/test_buffer.py",
     "tests/test_webtransport.py"
   ]
 }
