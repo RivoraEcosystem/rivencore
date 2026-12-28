@@ -5,6 +5,7 @@ import time
 from typing import Any
 from unittest.mock import patch
 
+from rivencore.buffer import UINT_VAR_MAX, Buffer, encode_uint_var
 from rivencore.h3.connection import (
     H3_ALPN,
     MAX_FIELD_SECTION_SIZE,
@@ -47,8 +48,6 @@ from rivencore.h3.exceptions import (
 
 from .rivencore_test_utils import (
     SERVER_ADDR,
-    UINT_VAR_MAX,
-    Buffer,
     DatagramFrameReceived,
     QuicConnection,
     QuicEvent,
@@ -57,7 +56,6 @@ from .rivencore_test_utils import (
     StreamReset,
     TestCase,
     client_and_server,
-    encode_uint_var,
     transfer,
 )
 

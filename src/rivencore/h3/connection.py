@@ -5,14 +5,6 @@ from enum import Enum, IntEnum
 from typing import Any
 
 import pylsqpack
-from aioquic.buffer import (
-    UINT_VAR_MAX,
-    UINT_VAR_MAX_SIZE,
-    Buffer,
-    BufferReadError,
-    encode_uint_var,
-    size_uint_var,
-)
 from aioquic.quic.connection import (
     QuicConnection,
     stream_is_client_initiated,
@@ -29,6 +21,14 @@ from aioquic.quic.exceptions import StreamStateError
 from aioquic.quic.logger import QuicLoggerTrace
 
 from .._deprecations import deprecate_positional_argument
+from ..buffer import (
+    UINT_VAR_MAX,
+    UINT_VAR_MAX_SIZE,
+    Buffer,
+    BufferReadError,
+    encode_uint_var,
+    size_uint_var,
+)
 from .events import (
     DatagramReceived,
     DataReceived,
